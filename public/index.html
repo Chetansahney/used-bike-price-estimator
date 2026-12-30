@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Used Bike Price Estimator</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Used Bike Price Estimator</h1>
+    <button id="logout" class="secondary" hidden>Log out</button>
+  </header>
+
+  <main>
+    <form id="login-form" class="card narrow">
+      <h2>Log in</h2>
+      <label>Username <input name="username" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="hint">Demo login: demo / demo123</p>
+      <p id="login-error" class="error" role="alert"></p>
+      <button>Log in</button>
+    </form>
+
+    <div id="estimator" class="columns" hidden>
+      <form id="bike-form" class="card" novalidate>
+        <h2>Bike details</h2>
+        <label>Make <select name="make"></select></label>
+        <label>Model <select name="model"></select></label>
+        <label>Variant <select name="variant"></select></label>
+        <div class="pair">
+          <label>Registration year <select name="registrationYear"></select></label>
+          <label>Month (optional) <select name="registrationMonth"></select></label>
+        </div>
+        <div class="pair">
+          <label>KM driven <input name="kmDriven" type="number" min="0" max="300000" step="1" inputmode="numeric" placeholder="e.g. 25000"></label>
+          <label>Number of owners
+            <select name="owners">
+              <option value="1">1</option><option value="2">2</option>
+              <option value="3">3</option><option value="4">4 or more</option>
+            </select>
+          </label>
+        </div>
+        <label>Condition
+          <select name="condition">
+            <option value="excellent">Excellent: looks and rides like new</option>
+            <option value="good" selected>Good: normal wear, no repairs needed</option>
+            <option value="fair">Fair: visible wear, small repairs needed</option>
+            <option value="poor">Poor: major repairs needed</option>
+          </select>
+        </label>
+        <label>Accident history
+          <select name="accidentHistory">
+            <option value="none">None</option>
+            <option value="minor">Minor: panels or scratches</option>
+            <option value="major">Major: frame, fork or engine</option>
+          </select>
+        </label>
+        <div class="pair">
+          <label>Service records
+            <select name="serviceHistory">
+              <option value="full">Full</option>
+              <option value="partial" selected>Partial</option>
+              <option value="none">None</option>
+            </select>
+          </label>
+          <label>Insurance
+            <select name="insurance">
+              <option value="valid">Valid</option>
+              <option value="expired">Expired</option>
+            </select>
+          </label>
+        </div>
+        <p id="form-error" class="error" role="alert"></p>
+        <button>Get estimate</button>
+      </form>
+
+      <section id="result" class="card" aria-live="polite">
+        <h2>Estimate</h2>
+        <p class="hint">Fill in the bike details to see a price and how it was worked out.</p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
