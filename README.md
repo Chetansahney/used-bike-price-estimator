@@ -2,7 +2,7 @@
 
 Enter a used two-wheeler's details and get a fair value, a dealer buying price and a dealer selling price, with every rupee of the calculation shown. Built for the Indian market.
 
-- **Live URL:** _add after deployment_
+- **Live URL:** https://used-bike-price-estimator.vercel.app
 - **Test login:** `demo` / `demo123`
 
 ## Run it
