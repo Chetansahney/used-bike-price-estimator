@@ -65,7 +65,7 @@ Adjustments multiply because a second owner costs more rupees on a ₹3 lakh bik
 |---|---|---|
 | Make, model, variant | Sets the new price and bike type | The price of a new one limits what a used one can fetch |
 | Age | 5% on registration, then 12%, 10%, 9%, 8%, 8% and 7% a year | Value falls fastest early. The rate is scaled by type: cruisers lose value slowly, electric bikes quickly |
-| KM driven | +6% to -30% | Compared with the **expected** km for the bike's age and type, so age is not counted twice |
+| KM driven | +6% to -30% | Compared with the **expected** km for the bike's age and type, so age is not counted twice. The change is 0.6 x the km difference / the km at which that type usually needs major work |
 | Owners | 2nd -7%, 3rd -14%, 4th or later -22% | More owners means less certain history and fewer interested buyers |
 
 ### Factors I added

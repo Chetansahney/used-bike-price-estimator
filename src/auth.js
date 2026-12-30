@@ -8,7 +8,6 @@ if (isProduction && !process.env.TOKEN_SECRET) {
 }
 
 const SECRET = process.env.TOKEN_SECRET || 'local-development-only';
-// Demo login for reviewers; it protects no personal data.
 const USERNAME = process.env.DEMO_USERNAME || 'demo';
 const PASSWORD = process.env.DEMO_PASSWORD || 'demo123';
 
@@ -16,7 +15,6 @@ const digest = (text) => createHash('sha256').update(String(text)).digest();
 const safeEqual = (a, b) => timingSafeEqual(digest(a), digest(b));
 const sign = (payload) => createHmac('sha256', SECRET).update(payload).digest('base64url');
 
-/** Returns a signed token, or null if the credentials are wrong. */
 export function login(username, password) {
   const valid = [safeEqual(username, USERNAME), safeEqual(password, PASSWORD)].every(Boolean);
   if (!valid) return null;

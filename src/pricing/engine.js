@@ -5,13 +5,11 @@ const roundTo100 = (n) => Math.round(n / 100) * 100;
 const percent = (n) => `${Math.abs(n * 100).toFixed(1).replace('.0', '')}%`;
 const km = (n) => `${Math.round(n).toLocaleString('en-IN')} km`;
 
-/** Age in years. A missing month is treated as July, the middle of the year. */
 export function bikeAge(year, month, now) {
   const months = (now.getFullYear() - year) * 12 + (now.getMonth() + 1 - (month ?? 7));
   return Math.max(0, months / 12);
 }
 
-/** Share of the new price kept after `age` years. Continuous, so no birthday cliffs. */
 export function ageRetention(age, segment) {
   const { depreciationSpeed } = RULES.segments[segment];
   const rates = RULES.yearlyDepreciation;
@@ -40,7 +38,6 @@ function mileageFactor(input, age, segment) {
     : { adjustment, suspicious, reason: comparison };
 }
 
-/** Percentage adjustments, in the order they are applied. */
 function buildFactors(input, bike, age, mileage) {
   const owners = Math.min(input.owners, 4);
   const factors = [
@@ -58,7 +55,6 @@ function buildFactors(input, bike, age, mileage) {
   return factors;
 }
 
-/** Applies each step to a running total, recording the rupee effect of each. */
 function calculateFairValue(input, bike, newPrice, factors) {
   let value = newPrice;
   const breakdown = [];
@@ -89,7 +85,6 @@ function calculateFairValue(input, bike, newPrice, factors) {
   return { fairValue: value, breakdown };
 }
 
-/** Dealer view: sellingPrice - prep - paperwork - margin = buyingPrice, always. */
 function calculateDealerPrices(fairValue, newPrice) {
   const rule = RULES.dealer;
   const sellingPrice = roundTo100(fairValue * (1 + rule.retailPremium));
@@ -129,10 +124,6 @@ function buildWarnings(input, bike, age, mileage, belowTarget) {
   return warnings;
 }
 
-/**
- * Pure function: validated input + catalogue entry + date in, estimate out.
- * No I/O, so it is easy to test and to reuse.
- */
 export function estimatePrice(input, { bike, variant }, now = new Date()) {
   const age = bikeAge(input.registrationYear, input.registrationMonth, now);
   const mileage = mileageFactor(input, age, bike.segment);

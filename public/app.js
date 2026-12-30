@@ -3,11 +3,9 @@ const loginForm = $('#login-form');
 const bikeForm = $('#bike-form');
 const fields = bikeForm.elements;
 const TOKEN_KEY = 'bike-estimator-token';
-const MAX_AGE_YEARS = 20; // matches maxAgeYears in src/pricing/rules.js
+const MAX_AGE_YEARS = 20;
 
 let bikes = [];
-
-// --- Helpers ---
 
 async function api(path, body) {
   const headers = { Authorization: `Bearer ${sessionStorage.getItem(TOKEN_KEY)}` };
@@ -26,7 +24,6 @@ async function api(path, body) {
   return data;
 }
 
-/** Creates an element. Uses text nodes only, so data can never become HTML. */
 function el(tag, className, ...children) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -46,8 +43,6 @@ async function whileBusy(form, task) {
   button.disabled = true;
   try { await task(); } finally { button.disabled = false; }
 }
-
-// --- Login ---
 
 function showLogin(message = '') {
   sessionStorage.removeItem(TOKEN_KEY);
@@ -83,8 +78,6 @@ loginForm.addEventListener('submit', (event) => {
 
 $('#logout').addEventListener('click', () => showLogin());
 
-// --- Bike form ---
-
 const selectedBike = () => bikes.find((b) => b.make === fields.make.value && b.model === fields.model.value);
 
 function updateModels() {
@@ -92,7 +85,6 @@ function updateModels() {
   updateVariants();
 }
 
-/** Only offers years in which the chosen model could have been registered. */
 function updateVariants() {
   const bike = selectedBike();
   setOptions(fields.variant, bike.variants.map((v) => [v.name]));
@@ -116,7 +108,6 @@ function showFormErrors(message = '', details = []) {
   $('#form-error').textContent = [message, ...details.map((d) => `• ${d.message}`)].join('\n');
 }
 
-/** Catches blank fields here with friendly wording; the server checks the rest. */
 function findMissing(data) {
   const missing = [];
   if (!data.registrationYear) missing.push({ field: 'registrationYear', message: 'Select a registration year' });
@@ -142,8 +133,6 @@ bikeForm.addEventListener('submit', (event) => {
     }
   });
 });
-
-// --- Result ---
 
 const priceBox = (label, value, note, className = '') =>
   el('div', `price ${className}`, label, el('strong', '', rupees(value)), note);

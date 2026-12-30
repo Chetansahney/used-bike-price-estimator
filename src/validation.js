@@ -5,10 +5,6 @@ const MAX_KM = 300000;
 
 const isWholeNumber = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
 
-/**
- * Checks an estimate request and reports every problem at once.
- * Returns { errors } or { input, match }, where match is the catalogue entry.
- */
 export function validateEstimate(body, now = new Date()) {
   const errors = [];
   const fail = (field, message) => errors.push({ field, message });
@@ -26,7 +22,6 @@ export function validateEstimate(body, now = new Date()) {
     return undefined;
   };
 
-  // Make, model, variant
   let match = {};
   const hasBike = ['make', 'model', 'variant'].map(requireText).every(Boolean);
   if (hasBike) {
@@ -35,7 +30,6 @@ export function validateEstimate(body, now = new Date()) {
     else if (!match.variant) fail('variant', `Unknown variant. Choose from: ${match.bike.variants.map((v) => v.name).join(', ')}`);
   }
 
-  // Registration date
   const thisYear = now.getFullYear();
   const oldestYear = thisYear - RULES.maxAgeYears;
   const { registrationYear: year } = data;
@@ -45,7 +39,6 @@ export function validateEstimate(body, now = new Date()) {
   } else if (match.bike) {
     const { model, from, to } = match.bike;
     if (year < from) fail('registrationYear', `The ${model} was not sold before ${from}`);
-    // Dealers can register leftover stock the year after a model ends.
     if (to && year > to + 1) fail('registrationYear', `The ${model} was discontinued in ${to}`);
   }
   if (month !== undefined) {
@@ -53,7 +46,6 @@ export function validateEstimate(body, now = new Date()) {
     else if (year === thisYear && month > now.getMonth() + 1) fail('registrationMonth', 'Registration date cannot be in the future');
   }
 
-  // Usage and history
   if (!isWholeNumber(data.kmDriven, 0, MAX_KM)) fail('kmDriven', `kmDriven must be a whole number from 0 to ${MAX_KM}`);
   if (!isWholeNumber(data.owners, 1, 10)) fail('owners', 'owners must be a whole number from 1 to 10');
 

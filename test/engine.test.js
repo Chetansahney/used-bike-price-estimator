@@ -14,7 +14,6 @@ const estimate = (changes = {}, match = SHINE) => estimatePrice({ ...base, ...ch
 const fair = (changes, match) => estimate(changes, match).prices.fairValue;
 
 test('hand-worked example: a 4-year-old Shine at expected km', () => {
-  // 79000 * 0.95 * (1-.108)(1-.09)(1-.081)(1-.072) = 51,955; +5% demand = 54,553
   assert.equal(fair(), 54600);
 });
 

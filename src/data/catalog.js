@@ -1,12 +1,3 @@
-/**
- * Bike catalogue: make > model > variant.
- *
- * price      Approximate ex-showroom price (INR) of the variant bought new today,
- *            or the last known price if discontinued. ILLUSTRATIVE values, entered
- *            by hand: replace with a maintained price feed before real use.
- * from / to  Model years on sale. Used to reject impossible registration years.
- * demand     Resale demand: "high" | "normal" | "low".
- */
 const bike = (make, model, segment, cc, from, to, demand, variants) => ({
   make, model, segment, cc, from, to, demand,
   variants: Object.entries(variants).map(([name, price]) => ({ name, price })),
@@ -36,7 +27,6 @@ export const BIKES = [
 
 const same = (a, b) => a.toLowerCase() === b.trim().toLowerCase();
 
-/** Returns { bike, variant }; either is undefined when not found. */
 export function findVariant(make, model, variantName) {
   const found = BIKES.find((b) => same(b.make, make) && same(b.model, model));
   return { bike: found, variant: found?.variants.find((v) => same(v.name, variantName)) };

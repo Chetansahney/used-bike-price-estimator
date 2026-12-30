@@ -11,7 +11,6 @@ app.disable('x-powered-by');
 app.use(express.json({ limit: '10kb' }));
 app.use(express.static(fileURLToPath(new URL('../public', import.meta.url))));
 
-// Every error has the same shape: { error: { code, message, details? } }
 const sendError = (res, status, code, message, details) =>
   res.status(status).json({ error: { code, message, details } });
 
@@ -45,7 +44,6 @@ api.post('/estimates', requireLogin, (req, res) => {
 app.use('/api/v1', api);
 app.use((req, res) => sendError(res, 404, 'NOT_FOUND', 'Not found'));
 
-// Express recognises error handlers by their four arguments.
 app.use((err, req, res, next) => {
   if (err.type === 'entity.parse.failed') return sendError(res, 400, 'INVALID_JSON', 'Request body is not valid JSON');
   if (err.type === 'entity.too.large') return sendError(res, 413, 'TOO_LARGE', 'Request body is too large');
